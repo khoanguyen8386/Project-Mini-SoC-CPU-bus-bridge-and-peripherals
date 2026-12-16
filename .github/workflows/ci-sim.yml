@@ -28,7 +28,7 @@ jobs:
           cd sim
           make unit | tee /tmp/unit.log
           grep -q "0 FAILED" /tmp/unit.log
-          ! grep -q "FAIL" /tmp/unit.log
+          ! grep -q "\[FAIL\]" /tmp/unit.log
 
       - name: Run Full Mini-SoC & AHB Protocol Checker (tb_mini_soc.sv)
         run: |
