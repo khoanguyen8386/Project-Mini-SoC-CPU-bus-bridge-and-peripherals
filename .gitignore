@@ -18,3 +18,16 @@ fpga/pll_routing_report.txt
 fpga/output_files/*
 !fpga/output_files/*.sof
 !fpga/output_files/*.summary
+
+# Simulation binaries & waveform dumps (regenerated via `make all`)
+*.vvp
+*.vcd
+*.out
+__pycache__/
+*.pyc
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+fpga/.qsys_edit/

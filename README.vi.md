@@ -5,6 +5,7 @@
 [![English](https://img.shields.io/badge/Language-English_(Click_to_switch)-0366d6?style=for-the-badge)](README.md)
 [![Tiếng Việt](https://img.shields.io/badge/Ngôn_ngữ-Tiếng_Việt_(Đang_xem)-2ea44f?style=for-the-badge)](README.vi.md)
 
+[![RTL & AHB Protocol CI](https://github.com/khoanguyen8386/Project-Mini-SoC-CPU-bus-bridge-and-peripherals/actions/workflows/ci-sim.yml/badge.svg)](https://github.com/khoanguyen8386/Project-Mini-SoC-CPU-bus-bridge-and-peripherals/actions/workflows/ci-sim.yml)
 [![Architecture](https://img.shields.io/badge/Bộ_Não_CPU-MIPS32_32--Bit-blue.svg)](#)
 [![Bus](https://img.shields.io/badge/Đường_Truyền-AMBA_AHB--Lite_%2F_APB3-orange.svg)](#)
 [![HDL](https://img.shields.io/badge/Ngôn_Ngữ_Thiết_Kế-Verilog_HDL-brightgreen.svg)](#)
@@ -164,3 +165,27 @@ Sau khi nạp xong, nhấn **`KEY[0]`** để reset CPU về `PC = 0x0000_0000`,
 ### 4.4. Tùy chỉnh phần mềm (Firmware)
 * Mã nguồn hợp ngữ MIPS32 nằm tại [sw/firmware.asm](sw/firmware.asm).
 * Khi thay đổi chương trình, cập nhật hai file khởi tạo bộ nhớ [sw/firmware.hex](sw/firmware.hex) (cho mô phỏng `iverilog`) và [sw/firmware.mif](sw/firmware.mif) (cho Quartus M9K RAM), sau đó chạy lại mô phỏng hoặc biên dịch lại trên Quartus.
+
+---
+
+## 5. Cấu trúc thư mục dự án
+
+```text
+Project-Mini-SoC-CPU-bus-bridge-and-peripherals/
+├── .github/workflows/ci-sim.yml   # GitHub Actions CI tự chạy testbench & AHB Protocol Checker
+├── rtl/                           # 11 module Verilog RTL (CPU, AHB-Lite, APB3, SRAM, DE2-115 wrapper)
+├── sim/                           # Testbench SystemVerilog + AHB checker + Makefile
+├── sw/                            # Firmware hợp ngữ MIPS32 4 chế độ (.asm, .hex, .mif)
+├── fpga/                          # Project Quartus Prime 20.1 (my_soc.qpf, QSF, SDC, .sof)
+└── docs/                          # Tài liệu SRS, Chip Reference Manual, Hướng dẫn, Báo cáo PDF & ảnh/video
+```
+
+---
+
+## 6. Nhóm thực hiện & Đóng góp cá nhân
+
+| Thành viên | MSSV | Phần việc phụ trách chính |
+| :--- | :---: | :--- |
+| **Lương Khúc Khoa Nguyên** | `ITITIU24039` | *(Điền các khối bạn trực tiếp làm: ví dụ CPU MIPS32 & Ngắt / Bus AHB-Lite & APB3 / Ngoại vi / Tích hợp DE2-115 & Testbench)* |
+| *Thành viên 2* | *MSSV* | *(Phần việc của bạn cùng nhóm)* |
+| *Thành viên 3* | *MSSV* | *(Phần việc của bạn cùng nhóm)* |

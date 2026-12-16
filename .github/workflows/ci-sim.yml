@@ -1,0 +1,40 @@
+name: RTL & AHB Protocol CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-mini-soc:
+    name: Verify Mini-SoC Unit Suite & AHB-Lite/APB3 SoC Simulation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq iverilog
+          iverilog -V | head -n 1
+
+      - name: Run Unit Test Suite (tb_unit_suite.sv)
+        run: |
+          set -e
+          cd sim
+          make unit | tee /tmp/unit.log
+          grep -q "0 FAILED" /tmp/unit.log
+          ! grep -q "FAIL" /tmp/unit.log
+
+      - name: Run Full Mini-SoC & AHB Protocol Checker (tb_mini_soc.sv)
+        run: |
+          set -e
+          cd sim
+          make soc | tee /tmp/soc.log
+          grep -q "0 FAILED" /tmp/soc.log
+          grep -q "AHB Protocol Checker Zero Violations" /tmp/soc.log
+          ! grep -qi "VIOLATION\|\[FAIL\]" /tmp/soc.log

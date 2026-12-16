@@ -5,6 +5,7 @@
 [![English](https://img.shields.io/badge/🌐_Language-English_(Active)-2ea44f?style=for-the-badge)](README.md)
 [![Tiếng Việt](https://img.shields.io/badge/🇻🇳_Ngôn_ngữ-Tiếng_Việt_(Bấm_để_đọc)-d73a49?style=for-the-badge)](README.vi.md)
 
+[![RTL & AHB Protocol CI](https://github.com/khoanguyen8386/Project-Mini-SoC-CPU-bus-bridge-and-peripherals/actions/workflows/ci-sim.yml/badge.svg)](https://github.com/khoanguyen8386/Project-Mini-SoC-CPU-bus-bridge-and-peripherals/actions/workflows/ci-sim.yml)
 [![Architecture](https://img.shields.io/badge/ISA-MIPS32-blue.svg)](#)
 [![Bus](https://img.shields.io/badge/Bus-AMBA%20AHB--Lite%20%2F%20APB3-orange.svg)](#)
 [![HDL](https://img.shields.io/badge/HDL-Verilog-brightgreen.svg)](#)
@@ -168,3 +169,27 @@ Press **`KEY[0]`** to reset the CPU (`PC = 0x0000_0000`), then control the SoC w
 ### 4.4. Customizing the Firmware
 * Edit the MIPS32 assembly in [sw/firmware.asm](sw/firmware.asm).
 * Update [sw/firmware.hex](sw/firmware.hex) (used by `iverilog` simulation) and [sw/firmware.mif](sw/firmware.mif) (used by Quartus M9K RAM), then re-run simulation or recompile in Quartus.
+
+---
+
+## 5. Repository Structure
+
+```text
+Project-Mini-SoC-CPU-bus-bridge-and-peripherals/
+├── .github/workflows/ci-sim.yml   # Automated Icarus Verilog + AHB Protocol CI
+├── rtl/                           # 11 Verilog RTL modules (CPU, AHB-Lite, APB3, SRAM, DE2-115 wrapper)
+├── sim/                           # SystemVerilog unit & SoC testbenches + AHB checker + Makefile
+├── sw/                            # MIPS32 4-mode benchmark firmware (.asm, .hex, .mif)
+├── fpga/                          # Quartus Prime 20.1 project (my_soc.qpf, QSF, SDC, .sof)
+└── docs/                          # SRS, Chip Reference Manual, Step-by-Step Guide, PDF report & media
+```
+
+---
+
+## 6. Team & Individual Contributions
+
+| Team Member | Student ID | Primary Responsibilities |
+| :--- | :---: | :--- |
+| **Lương Khúc Khoa Nguyên** | `ITITIU24039` | *(Fill in your exact modules: e.g., MIPS32 CPU Core & Interrupts / AHB-Lite & APB3 Bridge / DE2-115 Hardware Integration & Verification)* |
+| *Teammate 2* | *ID* | *(Teammate's modules & tasks)* |
+| *Teammate 3* | *ID* | *(Teammate's modules & tasks)* |
