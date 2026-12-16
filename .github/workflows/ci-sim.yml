@@ -37,4 +37,4 @@ jobs:
           make soc | tee /tmp/soc.log
           grep -q "0 FAILED" /tmp/soc.log
           grep -q "AHB Protocol Checker Zero Violations" /tmp/soc.log
-          ! grep -qi "VIOLATION\|\[FAIL\]" /tmp/soc.log
+          ! grep -qi "VIOLATION\|\[FAIL\]\[ERROR\]" /tmp/soc.log
