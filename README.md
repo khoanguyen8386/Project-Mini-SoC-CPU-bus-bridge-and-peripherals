@@ -188,8 +188,7 @@ Project-Mini-SoC-CPU-bus-bridge-and-peripherals/
 
 ## 6. Team & Individual Contributions
 
-| Team Member | Student ID | Primary Responsibilities |
+| Team Member | Role & Share | Core Modules & Responsibilities |
 | :--- | :---: | :--- |
-| **Lương Khúc Khoa Nguyên** | `ITITIU24039` | *(Fill in your exact modules: e.g., MIPS32 CPU Core & Interrupts / AHB-Lite & APB3 Bridge / DE2-115 Hardware Integration & Verification)* |
-| *Teammate 2* | *ID* | *(Teammate's modules & tasks)* |
-| *Teammate 3* | *ID* | *(Teammate's modules & tasks)* |
+| **Lương Khúc Khoa Nguyên** (`ITITIU24039`) | **50%** *(CPU, Bus & Firmware)* | • **MIPS32 Core & Interrupts:** `cpu_core_mips.v` (`EPC`/`ERET`), `cpu_ahb_wrapper.v`<br/>• **High-Speed Bus & Memory:** `ahb_lite_interconnect.v`, `onchip_sram.v`, `mini_soc_top.v`<br/>• **Firmware & System Verification:** `sw/firmware.asm` (4 modes), `ahb_protocol_checker.sv`, `tb_mini_soc.sv`, CI |
+| **Đậu Ngọc Đức** (`ITITIU24007`) | **50%** *(Bridge, Peripherals & FPGA)* | • **APB3 Subsystem:** `ahb_to_apb_bridge.v`, `apb_gpio.v`, `apb_timer.v`, `apb_uart.v`, `apb_clk_ctrl.v`<br/>• **Display & Board Wrapper:** `de2_115_wrapper.v` (16-bit Double-Dabble BCD, `HEX7..0`, HD44780 16×2 LCD)<br/>• **Unit Verification & Docs:** `tb_unit_suite.sv`, Quartus DE2-115 constraints/bitstream, `docs/` |
