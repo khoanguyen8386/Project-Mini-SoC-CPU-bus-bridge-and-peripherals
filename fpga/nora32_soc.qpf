@@ -1,0 +1,4 @@
+# Nora32 v2.0 - Intel Quartus Prime 20.1.1 Project File
+QUARTUS_VERSION = "20.1.1"
+DATE = "14:15:00  December 23, 2026"
+PROJECT_REVISION = "de2_115"
