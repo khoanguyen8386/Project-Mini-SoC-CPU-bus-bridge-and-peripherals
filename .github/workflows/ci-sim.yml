@@ -1,4 +1,4 @@
-name: RTL & AHB Protocol CI
+name: Nora32 v2.0 RTL & AHB Protocol CI
 
 on:
   push:
@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  verify-mini-soc:
-    name: Verify Mini-SoC Unit Suite & AHB-Lite/APB3 SoC Simulation
+  verify-nora32-v2:
+    name: Verify Nora32 v2.0 5-Suite RTL & AHB Regression
     runs-on: ubuntu-latest
 
     steps:
@@ -22,19 +22,9 @@ jobs:
           sudo apt-get install -y -qq iverilog
           iverilog -V | head -n 1
 
-      - name: Run Unit Test Suite (tb_unit_suite.sv)
+      - name: Run Full 5-Suite Nora32 v2.0 Regression
         run: |
-          set -e
-          cd sim
-          make unit | tee /tmp/unit.log
-          grep -q "0 FAILED" /tmp/unit.log
-          ! grep -q "\[FAIL\]" /tmp/unit.log
-
-      - name: Run Full Mini-SoC & AHB Protocol Checker (tb_mini_soc.sv)
-        run: |
-          set -e
-          cd sim
-          make soc | tee /tmp/soc.log
-          grep -q "0 FAILED" /tmp/soc.log
-          grep -q "AHB Protocol Checker Zero Violations" /tmp/soc.log
-          ! grep -q "\[FAIL\]\|\[ERROR\]" /tmp/soc.log
+          set -euo pipefail
+          bash sim/run_regression.sh | tee /tmp/regression.log
+          grep -q "ALL 5 NORA32 V2.0 REGRESSION SUITES PASSED" /tmp/regression.log
+          ! grep -qE "\[FAIL\]|\[ERROR\]" /tmp/regression.log

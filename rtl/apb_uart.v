@@ -18,7 +18,10 @@ module apb_uart #(
 
     //PIN_G9 TXD, PIN_G12 RXD on DE2-115
     output reg uart_txd,
-    input wire uart_rxd
+    input wire uart_rxd,
+
+    // Level-sensitive RX interrupt (cleared when RX_DATA is read or W1C)
+    output wire uart_rx_irq
 );
     localparam [15:0] DEFAULT_DIV = (CLK_FREQ/BAUD_RATE);
 
@@ -206,6 +209,7 @@ module apb_uart #(
         end
     end
 
-    assign PREADY = 1'b1;
+    assign PREADY      = 1'b1;
+    assign uart_rx_irq = rx_valid_reg;
 
 endmodule
